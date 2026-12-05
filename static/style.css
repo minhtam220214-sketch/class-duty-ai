@@ -1,0 +1,367 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4fa;
+    color: #26344a;
+    display: flex;
+}
+
+/* Thanh menu */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #193b68;
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+}
+
+.sidebar h2 {
+    font-size: 21px;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #315d91;
+    transform: translateX(5px);
+}
+
+/* Nội dung chính */
+.content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 40px;
+}
+
+header {
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 30px;
+    color: #193b68;
+}
+
+header p {
+    color: #778397;
+    margin-top: 10px;
+}
+
+/* Các thẻ thống kê */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.card h2 {
+    color: #3478d4;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.card p {
+    color: #8290a5;
+}
+
+/* Khu vực giới thiệu AI */
+.welcome {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.welcome h2 {
+    color: #193b68;
+}
+
+.welcome p {
+    line-height: 1.8;
+    margin: 18px 0;
+    color: #65748b;
+}
+
+button {
+    background: #3478d4;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 9px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #245ca8;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 750px) {
+    .sidebar {
+        width: 180px;
+    }
+
+    .content {
+        margin-left: 180px;
+        width: calc(100% - 180px);
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* GIAO DIỆN QUẢN LÝ HỌC SINH */
+
+.student-summary {
+    margin-bottom: 25px;
+}
+
+.student-box {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.student-box h2 {
+    color: #193b68;
+    margin-bottom: 20px;
+}
+
+.student-box p {
+    color: #778397;
+    margin-bottom: 15px;
+}
+
+.student-box input[type="text"] {
+    width: 65%;
+    padding: 13px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.student-box input[type="file"] {
+    margin: 10px 0;
+    max-width: 100%;
+}
+
+.student-box table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.student-box th {
+    background: #193b68;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+.student-box td {
+    padding: 15px;
+    border-bottom: 1px solid #e5eaf0;
+}
+
+.student-box tr:hover {
+    background: #f3f7fc;
+}
+
+.delete-button {
+    background: #e05252;
+    padding: 9px 16px;
+}
+
+.delete-button:hover {
+    background: #bd3434;
+}
+
+.notice {
+    background: #e5f5e9;
+    color: #267342;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 750px) {
+    .student-box input[type="text"] {
+        width: 100%;
+    }
+
+    .student-box {
+        overflow-x: auto;
+    }
+
+    .student-box table {
+        min-width: 450px;
+    }
+}
+
+/* ==========================
+   TRANG PHÂN CÔNG TRỰC NHẬT
+========================== */
+
+.student-box select {
+    padding: 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    font-size: 16px;
+    min-width: 200px;
+    background: white;
+}
+
+.method-buttons {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.method-buttons button {
+    padding: 15px 25px;
+    border-radius: 10px;
+    background: #347ed1;
+    font-size: 16px;
+}
+
+.method-buttons button:hover {
+    background: #24558c;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.game-card {
+    background: #f2f6fc;
+    color: #193b68;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 25px 10px;
+    font-size: 32px;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.game-card span {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.game-card:hover {
+    background: #e3edfc;
+    transform: translateY(-3px);
+}
+
+.game-card.selected {
+    border-color: #347ed1;
+    background: #dceaff;
+}
+
+.main-button {
+    background: #347ed1;
+    padding: 16px 30px;
+    border-radius: 10px;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.main-button:hover {
+    background: #24558c;
+}
+
+.student-selection {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.student-option {
+    background: #f3f6fb;
+    padding: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.student-option:hover {
+    background: #e2edfc;
+}
+
+.group-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.group-card {
+    background: #edf4ff;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid #347ed1;
+}
+
+.group-card h3 {
+    color: #193b68;
+    margin-bottom: 15px;
+}
+
+.group-card p {
+    padding: 7px 0;
+    border-bottom: 1px solid #dce5f1;
+}
+
+.result-area {
+    margin-top: 25px;
+}
+
+@media (max-width: 700px) {
+
+    .game-grid,
+    .group-grid,
+    .student-selection {
+        grid-template-columns: 1fr;
+    }
+
+}

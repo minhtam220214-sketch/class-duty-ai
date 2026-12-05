@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quản lý học sinh - CLASS DUTY AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <h2>🎓 CLASS DUTY AI</h2>
+
+        <a href="/">🏠 Tổng quan</a>
+        <a href="/students">👨‍🎓 Học sinh</a>
+        <a href="{{ url_for('assignment') }}">
+    📋 Phân công
+</a>
+        <a href="#">🤖 Đánh giá AI</a>
+        <a href="#">📊 Báo cáo</a>
+
+    </aside>
+
+
+    <main class="content">
+
+        <header>
+            <h1>Quản lý học sinh</h1>
+            <p>Danh sách học sinh của lớp</p>
+        </header>
+
+
+        <section class="student-summary">
+
+            <div class="card">
+
+                <h3>👨‍🎓 Tổng số học sinh</h3>
+
+                <h2>{{ students|length }}</h2>
+
+                <p>Học sinh trong danh sách</p>
+
+            </div>
+
+        </section>
+
+
+        <section class="student-box">
+
+            <h2>➕ Thêm học sinh</h2>
+
+            <form action="/add_student" method="POST">
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Nhập họ và tên học sinh..."
+                    required
+                >
+
+                <button type="submit">
+                    Thêm học sinh
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <section class="student-box">
+
+            <h2>📁 Nhập danh sách từ Excel</h2>
+
+            <p>
+                Chọn file Excel có cột đầu tiên là
+                "Họ và tên".
+            </p>
+
+            <form
+                action="/upload_excel"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <input
+                    type="file"
+                    name="excel_file"
+                    accept=".xlsx"
+                    required
+                >
+
+                <button type="submit">
+                    Tải danh sách lên
+                </button>
+
+            </form>
+
+        </section>
+
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="notice">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        <section class="student-box">
+
+            <h2>📋 Danh sách học sinh</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Họ và tên</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td>{{ student.name }}</td>
+
+                        <td>
+
+                            <form
+                                action="{{ url_for('delete_student', student_id=student.id) }}"
+                                method="POST"
+                                onsubmit="return confirm('Bạn có chắc muốn xóa học sinh này?')"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="delete-button"
+                                >
+                                    Xóa
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="3">
+                            Chưa có học sinh nào.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

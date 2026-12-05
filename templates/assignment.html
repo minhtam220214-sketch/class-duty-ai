@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Phân công - CLASS DUTY AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <h2>🎓 CLASS DUTY AI</h2>
+
+    <a href="/">🏠 Tổng quan</a>
+    <a href="/students">👨‍🎓 Học sinh</a>
+    <a href="/assignment">📋 Phân công</a>
+    <a href="#">🤖 Đánh giá AI</a>
+    <a href="#">📊 Báo cáo</a>
+
+</aside>
+
+
+<main class="content">
+
+    <h1>📋 Phân công trực nhật</h1>
+
+    <p>Chọn cách phân nhóm cho lớp học của bạn.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="notice">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+
+    <form action="/create_groups" method="POST" id="assignmentForm">
+
+        <section class="student-box">
+
+            <h2>👥 Số lượng học sinh mỗi nhóm</h2>
+
+            <select name="group_size" required>
+
+                <option value="2">2 học sinh</option>
+                <option value="3">3 học sinh</option>
+                <option value="4">4 học sinh</option>
+                <option value="5" selected>5 học sinh</option>
+                <option value="6">6 học sinh</option>
+                <option value="7">7 học sinh</option>
+                <option value="8">8 học sinh</option>
+
+            </select>
+
+        </section>
+
+
+        <section class="student-box">
+
+            <h2>🎮 Chọn phương thức phân nhóm</h2>
+
+            <div class="method-buttons">
+
+                <button type="button"
+                    onclick="chooseMethod('random')">
+                    🎲 Ngẫu nhiên
+                </button>
+
+                <button type="button"
+                    onclick="chooseMethod('manual')">
+                    👩‍🏫 Giáo viên chọn
+                </button>
+
+            </div>
+
+            <input type="hidden"
+                   name="method"
+                   id="method"
+                   value="random">
+
+            <input type="hidden"
+                   name="game"
+                   id="game">
+
+
+            <div id="gameArea">
+
+                <h3>Chọn trò chơi</h3>
+
+                <div class="game-grid">
+
+                    <button type="button"
+                        class="game-card"
+                        onclick="chooseGame('lottery', this)">
+                        🎟️
+                        <span>Quay xổ số</span>
+                    </button>
+
+                    <button type="button"
+                        class="game-card"
+                        onclick="chooseGame('wheel', this)">
+                        🎡
+                        <span>Vòng quay may mắn</span>
+                    </button>
+
+                    <button type="button"
+                        class="game-card"
+                        onclick="chooseGame('race', this)">
+                        🏁
+                        <span>Đường đua</span>
+                    </button>
+
+                    <button type="button"
+                        class="game-card"
+                        onclick="chooseGame('rps', this)">
+                        ✊
+                        <span>Oẳn tù tì với AI</span>
+                    </button>
+
+                </div>
+
+                <h3>Kiểu chơi</h3>
+
+                <label>
+                    <input type="radio" name="mode"
+                           value="individual" checked>
+                    Chọn từng học sinh
+                </label>
+
+                <br><br>
+
+                <label>
+                    <input type="radio" name="mode"
+                           value="group">
+                    Chia cả nhóm
+                </label>
+
+            </div>
+
+
+            <div id="manualArea" style="display:none">
+
+                <h3>Chọn học sinh vào nhóm</h3>
+
+                <p>Đánh dấu những học sinh muốn phân công.</p>
+
+                <div class="student-selection">
+
+                    {% for student in students %}
+
+                    <label class="student-option">
+
+                        <input type="checkbox"
+                               name="student_ids"
+                               value="{{ student.id }}">
+
+                        {{ student.name }}
+
+                    </label>
+
+                    {% else %}
+
+                    <p>Chưa có học sinh nào.</p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <button type="submit" class="main-button">
+            ✨ BẮT ĐẦU PHÂN NHÓM
+        </button>
+
+    </form>
+
+
+    {% if groups %}
+
+    <section class="student-box result-area">
+
+        <h2>🎉 Kết quả phân nhóm</h2>
+
+        <p>Ngày tạo: {{ groups|length }} nhóm</p>
+
+        <div class="group-grid">
+
+            {% for group in groups %}
+
+            <div class="group-card">
+
+                <h3>👥 Nhóm {{ loop.index }}</h3>
+
+                {% for student in group %}
+
+                <p>{{ loop.index }}. {{ student.name }}</p>
+
+                {% endfor %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
